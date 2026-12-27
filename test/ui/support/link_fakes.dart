@@ -53,6 +53,10 @@ class FakeSmartAccess implements SmartAccessController {
   @override
   Stream<SmartAccessState> get stateStream => _states.stream;
 
+  VerifiedCarStatus? status;
+  @override
+  VerifiedCarStatus? get lastStatus => status;
+
   @override
   Future<void> connectWithRetry({
     String? deviceId,

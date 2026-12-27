@@ -251,13 +251,12 @@ class _ProximityHostState extends ConsumerState<ProximityHost> {
   void initState() {
     super.initState();
     if (defaultTargetPlatform != TargetPlatform.iOS) return;
-    ref.listenManual(
-      authControllerProvider.select((s) => s.isAuthenticated),
-      (_, signedIn) {
-        if (signedIn) unawaited(Future<void>.microtask(_begin));
-      },
-      fireImmediately: true,
-    );
+    ref.listenManual(authControllerProvider.select((s) => s.isAuthenticated), (
+      _,
+      signedIn,
+    ) {
+      if (signedIn) unawaited(Future<void>.microtask(_begin));
+    }, fireImmediately: true);
     // Başka bir araca geçilince eski araç beklenmez.
     ref.listenManual(selectedVehicleProvider.select((v) => v?.vin), (_, vin) {
       if (vin != null) unawaited(Future<void>.microtask(_sync));
