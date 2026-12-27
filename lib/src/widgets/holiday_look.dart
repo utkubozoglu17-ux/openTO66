@@ -62,7 +62,7 @@ class HolidayCar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final closed = 1 - math.max(doors, trunk);
+    final closed = 1.0 - math.max(doors, trunk);
     return Stack(
       fit: StackFit.expand,
       children: [
