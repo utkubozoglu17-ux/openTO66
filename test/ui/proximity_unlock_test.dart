@@ -134,9 +134,7 @@ void main() {
   test('araca hiç bağlanılmamışsa özellik açılamaz', () async {
     final c = await open(mode: ProximityMode.off);
     await env.vault.clear();
-    final ok = await c
-        .read(proximityProvider.notifier)
-        .set(ProximityMode.near);
+    final ok = await c.read(proximityProvider.notifier).set(ProximityMode.near);
     expect(ok, isFalse);
     expect(c.read(proximityProvider), ProximityMode.off);
   });
