@@ -42,6 +42,7 @@
 		5A11C0DE000000000000002E /* OpenTo66WatchCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5A11C0DE000000000000002D /* OpenTo66WatchCore */; };
 		5A11C0DE0000000000000029 /* OpenTo66Watch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 5A11C0DE0000000000000023 /* OpenTo66Watch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		5A11ACCE55000000000000E1 /* WatchInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A11ACCE55000000000000E2 /* WatchInbox.swift */; };
+		5A11ACCE55000000000000F1 /* ProximityUnlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A11ACCE55000000000000F2 /* ProximityUnlock.swift */; };
 		5A11FACE0000000000000101 /* BatteryFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A11FACE0000000000000100 /* BatteryFace.swift */; };
 		5A11FACE0000000000000103 /* FaceTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A11FACE0000000000000102 /* FaceTimeline.swift */; };
 		5A11FACE0000000000000107 /* KeyFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A11FACE0000000000000106 /* KeyFace.swift */; };
@@ -182,6 +183,7 @@
 		5A11C0DE0000000000000022 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		5A11C0DE0000000000000023 /* OpenTo66Watch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OpenTo66Watch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5A11ACCE55000000000000E2 /* WatchInbox.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WatchInbox.swift; sourceTree = "<group>"; };
+		5A11ACCE55000000000000F2 /* ProximityUnlock.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProximityUnlock.swift; sourceTree = "<group>"; };
 		5A11FACE0000000000000100 /* BatteryFace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryFace.swift; sourceTree = "<group>"; };
 		5A11FACE0000000000000102 /* FaceTimeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceTimeline.swift; sourceTree = "<group>"; };
 		5A11FACE0000000000000104 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -298,6 +300,7 @@
 				5A11ACCE55000000000000C2 /* BluetoothAccessPlugin.swift */,
 				5A11ACCE55000000000000B2 /* LegacyLoginPlugin.swift */,
 				5A11ACCE55000000000000E2 /* WatchInbox.swift */,
+				5A11ACCE55000000000000F2 /* ProximityUnlock.swift */,
 				7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 			);
@@ -656,6 +659,7 @@
 				5A11ACCE55000000000000C1 /* BluetoothAccessPlugin.swift in Sources */,
 				5A11ACCE55000000000000B1 /* LegacyLoginPlugin.swift in Sources */,
 				5A11ACCE55000000000000E1 /* WatchInbox.swift in Sources */,
+				5A11ACCE55000000000000F1 /* ProximityUnlock.swift in Sources */,
 				7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -20,6 +20,7 @@ class PrefKeys {
   static const themeMode = 'ui.themeMode';
   static const carModel = 'ui.carModel';
   static const carColor = 'ui.carColor';
+  static const holiday = 'ui.holidayLook';
 }
 
 /// `main()`'de `await SharedPreferences.getInstance()` ile alınıp override edilir.
@@ -57,6 +58,27 @@ class ThemeModeNotifier extends StateNotifier<ThemeMode> {
 /// Sistem / Açık / Koyu (varsayılan Sistem).
 final themeModeProvider = StateNotifierProvider<ThemeModeNotifier, ThemeMode>(
   (ref) => ThemeModeNotifier(ref.watch(sharedPreferencesProvider)),
+);
+
+// ---------------------------------------------------------------------------
+// Yılbaşı görünümü
+// ---------------------------------------------------------------------------
+
+class HolidayLookNotifier extends StateNotifier<bool> {
+  HolidayLookNotifier(this._prefs)
+    : super(_prefs?.getBool(PrefKeys.holiday) ?? false);
+
+  final SharedPreferences? _prefs;
+
+  Future<void> toggle() async {
+    state = !state;
+    await _prefs?.setBool(PrefKeys.holiday, state);
+  }
+}
+
+/// Araç yılbaşı süsleriyle çizilsin mi? (varsayılan kapalı)
+final holidayLookProvider = StateNotifierProvider<HolidayLookNotifier, bool>(
+  (ref) => HolidayLookNotifier(ref.watch(sharedPreferencesProvider)),
 );
 
 // ---------------------------------------------------------------------------

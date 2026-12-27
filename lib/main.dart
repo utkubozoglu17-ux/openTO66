@@ -23,9 +23,11 @@ import 'src/theme/app_theme.dart';
 import 'src/ui/appearance/appearance_providers.dart';
 import 'src/ui/monitor_lifecycle_host.dart';
 import 'src/ui/offline_access.dart';
+import 'src/ui/proximity_unlock.dart';
 import 'src/ui/ui_providers.dart';
 import 'src/ui/watch_sync.dart';
 import 'src/watch/watch_wake.dart';
+import 'src/widgets/holiday_look.dart';
 
 /// Modüller arası bağlantı override'ları.
 ///
@@ -127,6 +129,11 @@ Future<void> runOpenTo66({List<Override> overrides = const []}) async {
 @pragma('vm:entry-point')
 Future<void> watchWakeMain() => runWatchWake();
 
+/// Uygulama, araç yaklaştığı için ekransız açıldıysa çalışır
+/// (`ios/Runner/ProximityUnlock.swift`).
+@pragma('vm:entry-point')
+Future<void> proximityWakeMain() => runProximityWake();
+
 /// Kök uygulama: açılışta saklı oturumu yükler, router + açık/koyu tema
 /// (varsayılan: sistem teması).
 class OpenTo66App extends ConsumerStatefulWidget {
@@ -161,7 +168,14 @@ class _OpenTo66AppState extends ConsumerState<OpenTo66App> {
       themeMode: ref.watch(themeModeProvider),
       routerConfig: router,
       builder: (context, child) => MonitorLifecycleHost(
-        child: WatchLifecycleHost(child: child ?? const SizedBox.shrink()),
+        child: WatchLifecycleHost(
+          child: ProximityHost(
+            child: HolidayLook(
+              enabled: ref.watch(holidayLookProvider),
+              child: child ?? const SizedBox.shrink(),
+            ),
+          ),
+        ),
       ),
     );
   }

@@ -13,6 +13,7 @@ import '../theme/app_theme.dart';
 import '../ui/appearance/car_catalog.dart';
 import '../ui/car_pose.dart';
 import 'car_painter.dart';
+import 'holiday_look.dart';
 
 class CarStage extends StatefulWidget {
   const CarStage({
@@ -54,6 +55,9 @@ class CarStageState extends State<CarStage> with TickerProviderStateMixin {
   /// Kilitlenip açılınca iki kez yanıp sönme; 1 → bitti.
   late final _flash = _controller(1100)..value = 1;
   late final _flow = _controller(1900);
+
+  /// Yılbaşı görünümünün kar ve ışık döngüsü.
+  late final _holiday = _controller(9000);
   late final Listenable _all = Listenable.merge([
     _doors,
     _trunk,
@@ -65,6 +69,7 @@ class CarStageState extends State<CarStage> with TickerProviderStateMixin {
 
   bool _reduce = false;
   bool _started = false;
+  bool _festive = false;
 
   AnimationController _controller(int ms) => AnimationController(
     vsync: this,
@@ -84,6 +89,7 @@ class CarStageState extends State<CarStage> with TickerProviderStateMixin {
   void didChangeDependencies() {
     super.didChangeDependencies();
     _reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    _festive = HolidayLook.of(context);
     _sync(animate: _started && !_reduce);
     _started = true;
   }
@@ -118,11 +124,24 @@ class CarStageState extends State<CarStage> with TickerProviderStateMixin {
     } else {
       _flow.stop();
     }
+    if (_festive && !_reduce) {
+      if (!_holiday.isAnimating) _holiday.repeat();
+    } else {
+      _holiday.stop();
+    }
   }
 
   @override
   void dispose() {
-    for (final c in [_doors, _trunk, _charge, _light, _flash, _flow]) {
+    for (final c in [
+      _doors,
+      _trunk,
+      _charge,
+      _light,
+      _flash,
+      _flow,
+      _holiday,
+    ]) {
       c.dispose();
     }
     super.dispose();
@@ -165,7 +184,7 @@ class CarStageState extends State<CarStage> with TickerProviderStateMixin {
                             .pow(math.sin(_flash.value * 2 * math.pi), 2)
                             .toDouble()
                       : 0.0;
-                  return CustomPaint(
+                  final car = CustomPaint(
                     key: const Key('car_stage_canvas'),
                     size: Size(w, h),
                     painter: CarPainter(
@@ -180,6 +199,26 @@ class CarStageState extends State<CarStage> with TickerProviderStateMixin {
                       flow: widget.charging && !_reduce ? _flow.value : null,
                       dark: t.isDark,
                     ),
+                  );
+                  if (!_festive) return car;
+                  return HolidayCar(
+                    model: widget.model,
+                    doors: _doors.value,
+                    trunk: _trunk.value,
+                    time: _holiday,
+                    overlay: CustomPaint(
+                      painter: CarPainter(
+                        model: widget.model,
+                        color: widget.color.swatch,
+                        accent: t.green,
+                        charge: _charge.value,
+                        light: math.max(flash, _light.value),
+                        flow: widget.charging && !_reduce ? _flow.value : null,
+                        dark: t.isDark,
+                        overlayOnly: true,
+                      ),
+                    ),
+                    car: car,
                   );
                 },
               ),

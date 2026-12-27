@@ -7,6 +7,7 @@ import '../auth/auth_controller.dart';
 import '../ble/smart_access_providers.dart';
 import '../home_widget/widget_providers.dart';
 import '../notifications/notification_providers.dart';
+import 'proximity_unlock.dart';
 import 'ui_providers.dart';
 
 /// [container] ile çalışır: çıkışta ekran kapanabileceği için `WidgetRef`
@@ -21,6 +22,7 @@ Future<void> signOut(ProviderContainer container) async {
     }
   }
 
+  await attempt(() => container.read(proximityProvider.notifier).disable());
   // Önce araç bağlantısını bırak.
   if (container.exists(smartAccessControllerProvider)) {
     await attempt(

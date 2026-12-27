@@ -24,6 +24,7 @@ import 'api_profile_providers.dart';
 import 'appearance/appearance_providers.dart';
 import 'appearance/car_catalog.dart';
 import 'auto_connect_host.dart';
+import 'proximity_unlock.dart';
 import 'sign_out.dart';
 import 'ui_utils.dart';
 
@@ -96,6 +97,25 @@ class SettingsScreen extends ConsumerWidget {
 
         // --- Araç görünümü ---
         const _AppearanceCard(),
+        const SizedBox(height: 10),
+        GroupedList(
+          children: [
+            ListRow(
+              key: const Key('holiday_row'),
+              icon: CupertinoIcons.snow,
+              iconColor: t.blue,
+              title: 'Yılbaşı görünümü',
+              subtitle: 'Kar, ışıklar ve tavanda çam',
+              trailing: CupertinoSwitch(
+                value: ref.watch(holidayLookProvider),
+                activeTrackColor: t.green,
+                onChanged: (_) =>
+                    ref.read(holidayLookProvider.notifier).toggle(),
+              ),
+              onTap: ref.read(holidayLookProvider.notifier).toggle,
+            ),
+          ],
+        ),
 
         // --- Görünüm (tema) ---
         const SectionLabel('Görünüm'),
@@ -155,6 +175,17 @@ class SettingsScreen extends ConsumerWidget {
               ),
               onTap: ref.read(autoConnectProvider.notifier).toggle,
             ),
+            if (defaultTargetPlatform == TargetPlatform.iOS)
+              ListRow(
+                key: const Key('proximity_row'),
+                icon: CupertinoIcons.lock_open_fill,
+                iconColor: RowIconColors.key,
+                title: 'Yaklaşınca kilidi aç',
+                subtitle: 'Telefona dokunmadan, uygulama kapalıyken',
+                value: ref.watch(proximityProvider).label,
+                chevron: true,
+                onTap: () => chooseProximity(context, ref),
+              ),
           ],
         ),
 

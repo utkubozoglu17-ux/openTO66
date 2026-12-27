@@ -22,7 +22,7 @@ import '../ui/watch_sync.dart';
 import 'watch_providers.dart';
 
 /// API dosyası eklenmemişse `null`: sunucu bilinmez, oturum da kullanılamaz.
-Future<ProviderContainer?> _open(List<Override> overrides) async {
+Future<ProviderContainer?> openHeadless(List<Override> overrides) async {
   WidgetsFlutterBinding.ensureInitialized();
   DartPluginRegistrant.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
@@ -43,7 +43,7 @@ Future<ProviderContainer?> _open(List<Override> overrides) async {
 
 /// Saatten gelen istekleri işler. Motoru native taraf kapatır.
 Future<void> runWatchWake({List<Override> overrides = const []}) async {
-  final container = await _open(overrides);
+  final container = await openHeadless(overrides);
   await container?.read(watchSyncProvider).start();
 }
 
@@ -71,7 +71,7 @@ Future<void> refreshWatchInBackground({
         !await _watchPaired(overrides)) {
       return;
     }
-    container = await _open(overrides);
+    container = await openHeadless(overrides);
     // iOS arka plan yenilemesine toplam yaklaşık 30 sn verir.
     await container
         ?.read(watchSyncProvider)

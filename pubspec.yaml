@@ -68,6 +68,8 @@ flutter:
   # Markasız araç çizimleri (tool/render_cars_test.dart üretir).
   assets:
     - assets/cars/
+    # Yılbaşı görünümünün katmanları (tool/noel_gorselleri.py üretir).
+    - assets/cars/noel/
 
   # Android'de SF Pro yerine Inter (OFL). iOS sistem fontunu (SF Pro) kullanır.
   fonts:

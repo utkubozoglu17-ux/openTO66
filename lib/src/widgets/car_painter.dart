@@ -74,6 +74,7 @@ class CarPainter extends CustomPainter {
     this.beam = 0,
     this.flow,
     this.dark = false,
+    this.overlayOnly = false,
   });
 
   /// Çizim kutusu; oranı sahnenin en-boy oranıdır.
@@ -103,6 +104,9 @@ class CarPainter extends CustomPainter {
   final double? flow;
   final bool dark;
 
+  /// Yalnızca far parıltısı ve şarj kablosu: görsel katmanların üstüne çizilir.
+  final bool overlayOnly;
+
   @override
   void paint(Canvas canvas, Size size) {
     final s = math.min(size.width / design.width, size.height / design.height);
@@ -113,6 +117,12 @@ class CarPainter extends CustomPainter {
     );
     canvas.scale(s);
     final shape = _Shape.of(model);
+    if (overlayOnly) {
+      if (light > 0) _glow(canvas);
+      if (charge > 0) _charging(canvas, shape);
+      canvas.restore();
+      return;
+    }
     final body = _body(shape);
 
     _ground(canvas);
@@ -446,15 +456,7 @@ class CarPainter extends CustomPainter {
           light,
         )!,
     );
-    if (light > 0) {
-      canvas.drawCircle(
-        const Offset(48, 123),
-        17,
-        Paint()
-          ..color = const Color(0xFFFFF3C9).withValues(alpha: .75 * light)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
-      );
-    }
+    if (light > 0) _glow(canvas);
     canvas.drawRRect(
       RRect.fromLTRBR(352, 118, 364, 125, const Radius.circular(3)),
       Paint()
@@ -465,6 +467,14 @@ class CarPainter extends CustomPainter {
         )!,
     );
   }
+
+  void _glow(Canvas canvas) => canvas.drawCircle(
+    const Offset(48, 123),
+    17,
+    Paint()
+      ..color = const Color(0xFFFFF3C9).withValues(alpha: .75 * light)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
+  );
 
   // ---- şarj ----------------------------------------------------------------
 
@@ -515,5 +525,6 @@ class CarPainter extends CustomPainter {
       o.light != light ||
       o.beam != beam ||
       o.flow != flow ||
-      o.dark != dark;
+      o.dark != dark ||
+      o.overlayOnly != overlayOnly;
 }

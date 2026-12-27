@@ -29,6 +29,8 @@ import workmanager_apple
 
     // Saatten gelen istek uygulamayı arka planda açmış olabilir.
     WatchInbox.shared.start()
+    // Kullanıcı açtıysa aracın yaklaşması beklenir; iOS uygulamayı bunun için açmış olabilir.
+    ProximityUnlock.shared.start()
 
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
@@ -53,6 +55,9 @@ import workmanager_apple
     }
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "WatchInbox") {
       WatchInbox.shared.attach(to: registrar.messenger())
+    }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "ProximityUnlock") {
+      ProximityUnlock.shared.attach(to: registrar.messenger())
     }
   }
 }
