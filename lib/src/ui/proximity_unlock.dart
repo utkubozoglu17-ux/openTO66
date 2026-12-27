@@ -338,8 +338,7 @@ Future<void> chooseProximity(BuildContext context, WidgetRef ref) async {
   if (mode != ProximityMode.off) {
     // Her açılış haber verilir; izin bu yüzden burada istenir.
     try {
-      await ref.read(notifierProvider).initialize();
-      await ref.read(notifierProvider).requestPermission();
+      await ref.read(notificationSetupProvider).askOnly();
     } catch (_) {
       // İzin verilmese de özellik çalışır.
     }

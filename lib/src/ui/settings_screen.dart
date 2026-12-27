@@ -106,12 +106,7 @@ class SettingsScreen extends ConsumerWidget {
               iconColor: t.blue,
               title: 'Yılbaşı görünümü',
               subtitle: 'Kar, ışıklar ve tavanda çam',
-              trailing: CupertinoSwitch(
-                value: ref.watch(holidayLookProvider),
-                activeTrackColor: t.green,
-                onChanged: (_) =>
-                    ref.read(holidayLookProvider.notifier).toggle(),
-              ),
+              value: ref.watch(holidayLookProvider) ? 'Açık' : 'Kapalı',
               onTap: ref.read(holidayLookProvider.notifier).toggle,
             ),
           ],

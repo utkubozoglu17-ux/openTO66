@@ -164,6 +164,18 @@ class NotificationSetup {
     return granted;
   }
 
+  /// Yalnızca sistem iznini ister; araç izlemeyi açmaz ("Yaklaşınca kilidi aç"
+  /// her açılışı haber verir). Kullanıcının seçimiyle çağrılır.
+  Future<bool> askOnly() async {
+    final notifier = _ref.read(notifierProvider);
+    await notifier.initialize(
+      onTap: _ref.read(notificationNavigatorProvider).handlePayload,
+    );
+    final granted = await notifier.requestPermission();
+    _ref.invalidate(notificationPermissionProvider);
+    return granted;
+  }
+
   Future<void> disable() async {
     await _ref.read(notificationPrefsProvider.notifier).setEnabled(false);
     // Widget kuruluysa izleme (yalnızca widget için) sürer; bildirim/servis durur.
